@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP KR Pelangi Kasih - Sekolah Penggerak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Tailwind Config for Variables */
+        :root {
+          --background: 0 0% 100%;
+          --foreground: 240 10% 3.9%;
+          --card: 0 0% 100%;
+          --card-foreground: 240 10% 3.9%;
+          --popover: 0 0% 100%;
+          --popover-foreground: 240 10% 3.9%;
+          --primary: 240 5.9% 10%;
+          --primary-foreground: 0 0% 98%;
+          --secondary: 240 4.8% 95.9%;
+          --secondary-foreground: 240 5.9% 10%;
+          --muted: 240 4.8% 95.9%;
+          --muted-foreground: 240 3.8% 46.1%;
+          --accent: 240 4.8% 95.9%;
+          --accent-foreground: 240 5.9% 10%;
+          --destructive: 0 84.2% 60.2%;
+          --destructive-foreground: 0 0% 98%;
+          --border: 240 5.9% 90%;
+          --input: 240 5.9% 90%;
+          --ring: 240 10% 3.9%;
+          --radius: 0.5rem;
+          --primary-color: #800000;
+        }
+        .dark {
+          --background: 240 10% 3.9%;
+          --foreground: 0 0% 98%;
+          --card: 240 10% 3.9%;
+          --card-foreground: 0 0% 98%;
+          --popover: 240 10% 3.9%;
+          --popover-foreground: 0 0% 98%;
+          --primary: 0 0% 98%;
+          --primary-foreground: 240 5.9% 10%;
+          --secondary: 240 3.7% 15.9%;
+          --secondary-foreground: 0 0% 98%;
+          --muted: 240 3.7% 15.9%;
+          --muted-foreground: 240 5% 64.9%;
+          --accent: 240 3.7% 15.9%;
+          --accent-foreground: 0 0% 98%;
+          --destructive: 0 62.8% 30.6%;
+          --destructive-foreground: 0 0% 98%;
+          --border: 240 3.7% 15.9%;
+          --input: 240 3.7% 15.9%;
+          --ring: 240 4.9% 83.9%;
+          --primary-color: #ff5252;
+        }
+
+        /* Base Styles (from @layer base) */
+        * { border-color: hsl(var(--border)); }
+        body { background-color: hsl(var(--background)); color: hsl(var(--foreground)); }
+
+        /* Smooth Animations - Lightweight */
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+          from { opacity: 0; transform: translateX(-20px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+          from { opacity: 0; transform: translateX(20px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes scaleIn {
+          from { opacity: 0; transform: scale(0.95); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        .animate-slide-in-left { animation: slideInLeft 0.5s ease-out forwards; }
+        .animate-slide-in-right { animation: slideInRight 0.5s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.4s ease-out forwards; }
+        .animate-bounce-slow { animation: bounce 2s ease-in-out infinite; }
+
+        /* Staggered Animations */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+
+        /* Scroll Animation Observer Helper (Managed by JS) */
+        .scroll-animate { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+        .scroll-animate.visible { opacity: 1; transform: translateY(0); }
+
+        /* Smooth Hover Effects */
+        .hover-lift { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); }
+        .card-hover { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+
+        /* Smooth Page Transitions */
+        .page-transition { animation: fadeInUp 0.4s ease-out; }
+
+        /* Button Press Effect */
+        .btn-press:active { transform: scale(0.98); }
+
+        /* Image Hover Zoom */
+        .img-zoom { transition: transform 0.3s ease-out; overflow: hidden; }
+        .img-zoom:hover { transform: scale(1.05); }
+
+        /* Gradient Text Animation */
+        .gradient-text {
+          background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        /* Glow Effect */
+        .glow-gold { box-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+
+        /* Smooth Scrollbar */
+        html { scroll-behavior: smooth; }
+
+        /* Selection Color */
+        ::selection { background-color: #800000; color: white; }
+
+        /* Focus Visible */
+        :focus-visible { outline: 2px solid #800000; outline-offset: 2px; }
+
+        /* Custom Scrollbar for Layout & Chatbot */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track, #f5f5f5); }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb, #800000); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover, #6D4C41); }
+
+        /* Dark Mode adjustments for custom scrollbar */
+        .dark {
+          --scrollbar-track: #1a1a1a;
+          --scrollbar-thumb: #5a0000;
+          --scrollbar-thumb-hover: #ff5252;
+        }
+    </style>
+</head>
+<body class="min-h-screen transition-colors duration-300">
+
+    <div id="root" class="min-h-screen">
+        </div>
+
+    <script>
+        // --- 0. Helper Functions & Data ---
+
+        const PAGE_MAP = {
+            'Home': { name: 'Beranda', component: 'Home' },
+            'Profil': { name: 'Profil', component: 'Profil' },
+            'Staff': { name: 'Guru & Staf', component: 'Staff' },
+            'Osis': { name: 'OSIS', component: 'Osis' },
+            'Kelas7': { name: 'Kelas 7', component: 'Kelas7' },
+            'Kelas8': { name: 'Kelas 8', component: 'Kelas8' },
+            'Kelas9': { name: 'Kelas 9', component: 'Kelas9' },
+            'MantanJuara': { name: 'Galeri Mantan Juara', component: 'MantanJuara' },
+            'Fasilitas': { name: 'Fasilitas', component: 'Fasilitas' },
+            'Galeri': { name: 'Galeri', component: 'Galeri' },
+            'Kontak': { name: 'Kontak', component: 'Kontak' },
+        };
+
+        const navItems = [
+            { name: 'Beranda', page: 'Home' },
+            { name: 'Profil', page: 'Profil' },
+            { name: 'Guru & Staf', page: 'Staff' },
+            { name: 'OSIS', page: 'Osis' },
+            { name: 'Fasilitas', page: 'Fasilitas' },
+            { name: 'Galeri', page: 'Galeri' },
+            { name: 'Kontak', page: 'Kontak' },
+        ];
+
+        const kelasItems = [
+            { name: 'Kelas 7', page: 'Kelas7' },
+            { name: 'Kelas 8', page: 'Kelas8' },
+            { name: 'Kelas 9', page: 'Kelas9' },
+            { name: 'Galeri Mantan Juara', page: 'MantanJuara' },
+        ];
+        
+        const pageOrder = [
+            { name: 'Beranda', page: 'Home' },
+            { name: 'Profil', page: 'Profil' },
+            { name: 'Guru & Staf', page: 'Staff' },
+            { name: 'OSIS', page: 'Osis' },
+            { name: 'Kelas 7', page: 'Kelas7' },
+            { name: 'Kelas 8', page: 'Kelas8' },
+            { name: 'Kelas 9', page: 'Kelas9' },
+            { name: 'Galeri Mantan Juara', page: 'MantanJuara' },
+            { name: 'Fasilitas', page: 'Fasilitas' },
+            { name: 'Galeri', page: 'Galeri' },
+            { name: 'Kontak', page: 'Kontak' },
+        ];
+
+        // Utility to get icon HTML
+        const getIcon = (name, className = 'w-5 h-5') => {
+            const iconData = lucide.icons[name];
+            if (iconData) {
+                const [attrs, ...children] = iconData;
+                return `<svg ${Object.entries(attrs).map(([key, value]) => `${key}="${value}"`).join(' ')} class="${className}">${children.map(([tag, data]) => `<${tag} ${Object.entries(data).map(([key, value]) => `${key}="${value}"`).join(' ')}></${tag}>`).join('')}</svg>`;
+            }
+            return '';
+        };
+
+        // Utility for simple navigation (simulating React Router)
+        const navigateTo = (pageKey) => {
+            const newPage = PAGE_MAP[pageKey] ? pageKey : 'Home';
+            window.location.hash = newPage;
+        };
+
+        // --- 1. State Management (Global) ---
+        let darkMode = localStorage.getItem('theme') === 'dark';
+        let currentPage = window.location.hash.substring(1) || 'Home';
+        let isScrolled = false;
+        let isMobileMenuOpen = false;
+        let isChatBotOpen = false;
+        let isModalOpen = false;
+        let modalContent = '';
+        let modalType = 'image';
+        let modalAspectRatio = 'vertical';
+        
+        const updateDOM = () => {
+            document.getElementById('root').innerHTML = Layout(currentPage);
+            document.body.className = `min-h-screen transition-colors duration-300 ${
+                darkMode ? 'bg-[#0a0a0a] text-gray-100 dark' : 'bg-gray-50 text-gray-900'
+            }`;
+            document.documentElement.className = darkMode ? 'dark' : '';
+            setupEventListeners();
+            // Re-initialize intersection observers after DOM update
+            setTimeout(initializeObservers, 100);
+        };
+
+        // --- 2. Component Functions (HTML Strings) ---
+
+        // Navbar Component
+        const Navbar = (currentPage) => {
+            const scrolledClass = isScrolled 
+                ? `shadow-xl backdrop-blur-xl ${darkMode ? 'bg-[#1a0000]/95' : 'bg-[#800000]/98'} py-2` 
+                : `backdrop-blur-md ${darkMode ? 'bg-[#5a0000]/90' : 'bg-[#800000]/90'} py-3 md:py-4`;
+            
+            const renderNavItem = (item) => `
+                <a href="#${item.page}" data-page="${item.page}" class="nav-link relative px-4 py-2 text-sm font-medium rounded-xl transition-all duration-300 ${
+                    currentPage === item.page 
+                        ? 'text-yellow-300 bg-white/10' 
+                        : 'text-white/90 hover:text-white hover:bg-white/10'
+                }">
+                    ${item.name}
+                    ${currentPage === item.page ? '<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-yellow-400 rounded-full"></span>' : ''}
+                </a>`;
+
+            const mobileMenuClass = isMobileMenuOpen ? 'max-h-[500px] pb-4' : 'max-h-0';
+
+            return `
+                <nav id="navbar" class="sticky top-0 z-50 transition-all duration-500 ${scrolledClass}">
+                    <div class="max-w-7xl mx-auto px-4">
+                        <div class="flex justify-between items-center transition-all duration-300">
+                            
+                            <a href="#Home" data-page="Home" class="flex items-center gap-3 flex-shrink-0 group nav-link">
+                                <div class="bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 ${isScrolled ? 'w-9 h-9' : 'w-10 h-10 md:w-11 md:h-11'}">
+                                    ${getIcon('GraduationCap', `${isScrolled ? 'w-5 h-5' : 'w-5 h-5 md:w-6 md:h-6'} text-white transition-all`)}
+                                </div>
+                                <div class="hidden md:block">
+                                    <span class="text-white font-black text-sm md:text-base">SMP KR Pelangi Kasih</span>
+                                    <span class="block text-yellow-300/80 text-[10px] font-medium uppercase tracking-wider">Sekolah Penggerak</span>
+                                </div>
+                            </a>
+
+                            <div class="hidden lg:flex items-center gap-1">
+                                ${navItems.slice(0, 4).map(renderNavItem).join('')}
+
+                                <div class="dropdown-menu-container relative">
+                                    <button id="dropdown-trigger" class="px-4 py-2 text-white/90 text-sm font-medium flex items-center gap-1 rounded-xl hover:text-white hover:bg-white/10 transition-all duration-300 btn-press">
+                                        Kelas & Prestasi
+                                        ${getIcon('ChevronDown', 'h-3 w-3')}
+                                    </button>
+                                    <div id="dropdown-content" class="absolute hidden top-full right-0 mt-2 w-48 rounded-xl border-none shadow-xl transition-all duration-300 origin-top-right ${darkMode ? 'bg-[#2a0000]' : 'bg-[#800000]'}">
+                                        ${kelasItems.map(item => `
+                                            <a href="#${item.page}" data-page="${item.page}" class="nav-link block text-white hover:bg-white/10 cursor-pointer rounded-lg transition-colors px-4 py-2 text-sm">
+                                                ${item.name}
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                ${navItems.slice(4).map(renderNavItem).join('')}
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button id="toggle-dark-mode" class="btn-press rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-all duration-300 hover:scale-105 w-10 h-10">
+                                    ${darkMode ? getIcon('Sun', 'h-5 w-5') : getIcon('Moon', 'h-5 w-5')}
+                                </button>
+
+                                <button id="mobile-menu-toggle" class="lg:hidden text-white hover:bg-white/20 rounded-xl w-10 h-10 btn-press">
+                                    ${isMobileMenuOpen ? getIcon('X', 'h-5 w-5') : getIcon('Menu', 'h-5 w-5')}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="mobile-menu" class="lg:hidden overflow-hidden transition-all duration-300 ${mobileMenuClass}">
+                            <div class="space-y-1 pt-2">
+                                ${navItems.map((item, index) => `
+                                    <a href="#${item.page}" data-page="${item.page}" class="mobile-nav-link block text-white text-sm font-medium py-3 px-4 rounded-xl transition-all duration-300 ${
+                                        currentPage === item.page 
+                                            ? 'bg-white/20 border-l-4 border-yellow-400' 
+                                            : 'hover:bg-white/10'
+                                    }" style="transition-delay: ${index * 30}ms;">
+                                        ${item.name}
+                                    </a>
+                                `).join('')}
+                                <div class="border-t border-white/20 pt-3 mt-3">
+                                    <p class="text-yellow-300 text-xs font-bold px-4 mb-2 uppercase tracking-wider">Profil & Prestasi Kelas</p>
+                                    ${kelasItems.map((item, index) => `
+                                        <a href="#${item.page}" data-page="${item.page}" class="mobile-nav-link block text-white text-sm font-medium py-3 px-6 rounded-xl transition-all duration-300 ${
+                                            currentPage === item.page 
+                                                ? 'bg-white/20 border-l-4 border-yellow-400' 
+                                                : 'hover:bg-white/10'
+                                        }" style="transition-delay: ${(navItems.length + index) * 30}ms;">
+                                            ${item.name}
+                                        </a>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>`;
+        };
+
+        // Footer Component
+        const Footer = () => `
+            <footer class="relative overflow-hidden transition-colors duration-300 ${darkMode ? 'bg-[#0a0a0a]' : 'bg-gray-900'}">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-[#800000]/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-64 h-64 bg-[#800000]/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+                <div class="relative">
+                    <div class="max-w-6xl mx-auto px-4 py-12 md:py-16">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                            
+                            <div class="text-center md:text-left">
+                                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
+                                        ${getIcon('GraduationCap', 'w-6 h-6 text-white')}
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-black text-lg">SMP KR Pelangi Kasih</h3>
+                                        <p class="text-gray-400 text-xs">Sekolah Penggerak</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto md:mx-0">
+                                    Membangun generasi unggul dalam iman, ilmu, dan pelayanan melalui pendidikan berkualitas.
+                                </p>
+                            </div>
+
+                            <div class="text-center">
+                                <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Navigasi</h4>
+                                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                                    ${navItems.slice(0, 5).map(link => `
+                                        <a href="#${link.page}" data-page="${link.page}" class="nav-link text-gray-400 hover:text-white text-sm transition-colors duration-200">
+                                            ${link.name}
+                                        </a>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="text-center md:text-right">
+                                <h4 class="text-white font-bold mb-4 text-sm uppercase tracking-wider">Kontak</h4>
+                                <div class="space-y-3">
+                                    <a href="mailto:smppelangikasih@gmail.com" class="flex items-center justify-center md:justify-end gap-2 text-gray-400 hover:text-white text-sm transition-colors">
+                                        ${getIcon('Mail', 'w-4 h-4')}
+                                        smppelangikasih@gmail.com
+                                    </a>
+                                    <a href="https://wa.me/6282336820001" target="_blank" class="flex items-center justify-center md:justify-end gap-2 text-gray-400 hover:text-white text-sm transition-colors">
+                                        ${getIcon('Phone', 'w-4 h-4')}
+                                        +62 823-3682-0001
+                                    </a>
+                                    <p class="flex items-center justify-center md:justify-end gap-2 text-gray-400 text-sm">
+                                        ${getIcon('MapPin', 'w-4 h-4 flex-shrink-0')}
+                                        Jl. Kelud No. 64, Pasirian
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center justify-center md:justify-end gap-3 mt-6">
+                                    <a 
+                                        href="https://www.instagram.com/smppelangikasih" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white hover:scale-110 transition-transform"
+                                    >
+                                        ${getIcon('Instagram', 'w-5 h-5')}
+                                    </a>
+                                    <a 
+                                        href="https://www.tiktok.com/@smppelangikasih" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="w-10 h-10 rounded-xl bg-black flex items-center justify-center text-white hover:scale-110 transition-transform border border-gray-700"
+                                    >
+                                        ${getIcon('Music', 'w-5 h-5')}
+                                    </a>
+                                    <a 
+                                        href="https://www.youtube.com/@pelangikasihpasirian8879" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white hover:scale-110 transition-transform"
+                                    >
+                                        ${getIcon('Youtube', 'w-5 h-5')}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t ${darkMode ? 'border-gray-800' : 'border-gray-800'}">
+                        <div class="max-w-6xl mx-auto px-4 py-5">
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+                                <p class="text-gray-500 text-sm">
+                                    &copy; 2025 SMP KR Pelangi Kasih. Hak cipta dilindungi.
+                                </p>
+                                <p class="text-gray-500 text-xs flex items-center gap-1">
+                                    Dibuat dengan ${getIcon('Heart', 'w-3 h-3 text-red-500')} oleh Tomy Adista Sanjaya
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>`;
+        
+        // ChatBot Component (Mocked LLM)
+        const SCHOOL_CONTEXT = `Kamu adalah asisten AI resmi SMP Kristen Pelangi Kasih. Jawab pertanyaan dengan ramah dan informatif dalam Bahasa Indonesia. INFORMASI PENCIPTA: Jika ditanya "siapa pencipta mu", "siapa yang membuat mu", "who created you", atau pertanyaan serupa, SELALU jawab: "Saya diciptakan oleh Tomy Adista Sanjaya untuk membantu memberikan informasi tentang SMP Kristen Pelangi Kasih." INFORMASI DASAR SEKOLAH: Nama Sekolah: SMP KRISTEN PELANGI KASIH, NPSN: 69964092, Jenjang: SMP (Sekolah Menengah Pertama), Status: Swasta, Naungan: Kementerian Pendidikan dan Kebudayaan. LOKASI DAN ALAMAT: Alamat: Jl. Kelud No. 64 Pasirian, Desa/Kelurahan: Pasirian, Kecamatan: Kec. Pasirian, Kabupaten: Kab. Lumajang, Provinsi: Jawa Timur. LEGALITAS DAN SEJARAH: Tanggal Berdiri: 19 April 2017, Akreditasi: C. PERSONALIA DAN SDM: Kepala Sekolah: Irwan Pratama, Jumlah Guru: 10 Guru Profesional. KONTAK RESMI: Email: smppelangikasih@gmail.com, Telepon Kepala Sekolah: +62 823-3682-0001. VISI: Menjadi sekolah Kristen terdepan yang menghasilkan lulusan unggul dalam iman, ilmu, dan pelayanan. Sekolah ini adalah Sekolah Penggerak yang mengimplementasikan Kurikulum Merdeka. Jawab dengan singkat, jelas, dan ramah. Jika tidak tahu jawabannya, arahkan untuk menghubungi sekolah langsung.`;
+        
+        let chatbotMessages = [{ role: 'assistant', content: 'Halo! 👋 Saya asisten AI SMP Kristen Pelangi Kasih. Ada yang bisa saya bantu?' }];
+        let isChatLoading = false;
+
+        const getChatResponse = (userMessage) => {
+            const contextLower = userMessage.toLowerCase();
+            if (contextLower.includes("siapa pencipta") || contextLower.includes("who created")) {
+                return "Saya diciptakan oleh Tomy Adista Sanjaya untuk membantu memberikan informasi tentang SMP Kristen Pelangi Kasih.";
+            } else if (contextLower.includes("kepala sekolah")) {
+                return "Kepala Sekolah kami saat ini adalah Bapak Irwan Pratama.";
+            } else if (contextLower.includes("alamat") || contextLower.includes("lokasi")) {
+                return "Alamat SMP KR Pelangi Kasih adalah Jl. Kelud No. 64 Pasirian, Lumajang, Jawa Timur.";
+            } else if (contextLower.includes("visi misi")) {
+                return "Visi kami adalah Menjadi sekolah Kristen terdepan yang menghasilkan lulusan unggul dalam iman, ilmu, dan pelayanan.";
+            } else if (contextLower.includes("kontak")) {
+                return "Anda dapat menghubungi sekolah melalui email smppelangikasih@gmail.com atau telepon Kepala Sekolah di +62 823-3682-0001.";
+            } else {
+                return "Mohon maaf, saya belum memahami pertanyaan Anda. Untuk pertanyaan yang lebih spesifik, silakan hubungi sekolah langsung di +62 823-3682-0001.";
+            }
+        };
+
+        const ChatBot = () => {
+            const containerClass = isChatBotOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-90 pointer-events-none';
+
+            const messagesHtml = chatbotMessages.map(msg => `
+                <div class="flex gap-2 ${msg.role === 'user' ? 'flex-row-reverse' : ''}">
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${
+                        msg.role === 'user' 
+                            ? 'bg-blue-500' 
+                            : 'bg-gradient-to-r from-[#800000] to-[#a00000]'
+                    }">
+                        ${msg.role === 'user' ? getIcon('User', 'w-4 h-4 text-white') : getIcon('Bot', 'w-4 h-4 text-white')}
+                    </div>
+                    <div class="max-w-[80%] p-3 rounded-2xl text-sm ${
+                        msg.role === 'user'
+                            ? 'bg-blue-500 text-white rounded-tr-none'
+                            : darkMode 
+                                ? 'bg-[#2a2a2a] text-gray-200 rounded-tl-none' 
+                                : 'bg-white text-gray-800 rounded-tl-none shadow-sm'
+                    }">
+                        ${msg.content}
+                    </div>
+                </div>
+            `).join('');
+
+            const loadingHtml = isChatLoading ? `
+                <div class="flex gap-2">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-r from-[#800000] to-[#a00000] flex items-center justify-center">
+                        ${getIcon('Bot', 'w-4 h-4 text-white')}
+                    </div>
+                    <div class="p-3 rounded-2xl rounded-tl-none ${darkMode ? 'bg-[#2a2a2a]' : 'bg-white shadow-sm'}">
+                        ${getIcon('Loader2', 'w-4 h-4 animate-spin text-[#800000]')}
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <button id="chatbot-toggle" class="fixed bottom-4 left-4 z-[9998] w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 ${
+                    isChatBotOpen ? 'bg-red-500 rotate-90' : 'bg-gradient-to-r from-[#800000] to-[#a00000]'
+                } btn-press">
+                    ${isChatBotOpen ? getIcon('X', 'w-6 h-6 text-white') : getIcon('MessageCircle', 'w-6 h-6 text-white')}
+                </button>
+
+                <div id="chatbot-window" class="fixed bottom-20 left-4 z-[9998] w-[calc(100%-2rem)] max-w-[350px] rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 transform origin-bottom-left ${containerClass} ${
+                    darkMode ? 'bg-[#1e1e1e] border border-gray-700' : 'bg-white border border-gray-200'
+                }">
+                    <div class="bg-gradient-to-r from-[#800000] to-[#a00000] p-4 text-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                ${getIcon('Bot', 'w-5 h-5')}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm">Asisten AI Pelangi Kasih</h3>
+                                <p class="text-xs text-white/80">Online • Siap membantu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="chatbot-messages" class="h-72 overflow-y-auto p-4 space-y-3 ${darkMode ? 'bg-[#121212]' : 'bg-gray-50'}">
+                        ${messagesHtml}
+                        ${loadingHtml}
+                        <div id="messages-end-ref"></div>
+                    </div>
+
+                    <div class="p-3 border-t ${darkMode ? 'border-gray-700 bg-[#1e1e1e]' : 'border-gray-200 bg-white'}">
+                        <div class="flex gap-2">
+                            <input
+                                id="chatbot-input"
+                                type="text"
+                                placeholder="Ketik pertanyaan..."
+                                class="flex-1 rounded-full text-sm p-2 px-4 border focus:outline-none focus:ring-2 focus:ring-[#800000] ${darkMode ? 'bg-[#2a2a2a] border-gray-600 text-white' : 'border-gray-300'}"
+                                ${isChatLoading ? 'disabled' : ''}
+                            />
+                            <button
+                                id="chatbot-send"
+                                disabled=${isChatLoading}
+                                class="btn-press rounded-full bg-gradient-to-r from-[#800000] to-[#a00000] hover:opacity-90 w-10 h-10 flex items-center justify-center"
+                            >
+                                ${getIcon('Send', 'w-4 h-4 text-white')}
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        };
+
+        // ImageModal Component
+        const ImageModal = () => {
+            if (!isModalOpen) return '';
+
+            const contentHtml = modalType === 'image' ? 
+                `<img src="${modalContent}" alt="Modal content" class="w-full h-auto max-h-[90vh] object-contain rounded-2xl shadow-2xl animate-scale-in" />` :
+                `<div class="relative w-full ${modalAspectRatio === 'horizontal' ? 'pb-[56.25%]' : 'pb-[177.77%]'} animate-scale-in">
+                    <iframe src="${modalContent}" class="absolute inset-0 w-full h-full rounded-2xl shadow-2xl" frameborder="0" allow="autoplay; fullscreen; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Video"></iframe>
+                </div>`;
+
+            return `
+                <div id="image-modal-overlay" class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 transition-opacity duration-300 opacity-100">
+                    <button id="modal-close-btn" class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all duration-300 z-[101] btn-press">
+                        ${getIcon('X', 'w-6 h-6')}
+                    </button>
+
+                    <div id="modal-content-container" class="relative transition-all duration-300 scale-100 opacity-100 ${modalType === 'video' ? (modalAspectRatio === 'horizontal' ? 'w-full max-w-4xl' : 'w-full max-w-md') : 'max-w-4xl'}">
+                        ${contentHtml}
+                    </div>
+                </div>
+            `;
+        };
+        
+        // PageNavigation Component
+        const PageNavigation = (currentPage) => {
+            const currentIndex = pageOrder.findIndex(p => p.page === currentPage);
+            const prevPage = currentIndex > 0 ? pageOrder[currentIndex - 1] : null;
+            const nextPage = currentIndex < pageOrder.length - 1 ? pageOrder[currentIndex + 1] : null;
+
+            const renderPrev = prevPage ? `
+                <a href="#${prevPage.page}" data-page="${prevPage.page}" class="nav-link flex-1 flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl group ${
+                    darkMode 
+                      ? 'bg-[#1a1a1a] hover:bg-[#252525] border border-gray-800' 
+                      : 'bg-white hover:bg-gray-50 border border-gray-200 shadow-lg'
+                }">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:-translate-x-1 ${
+                        darkMode ? 'bg-gray-800' : 'bg-gray-100'
+                    }">
+                        ${getIcon('ChevronLeft', `w-6 h-6 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`)}
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs font-medium uppercase tracking-wider ${darkMode ? 'text-gray-500' : 'text-gray-400'}">
+                            Sebelumnya
+                        </p>
+                        <p class="font-bold text-base ${darkMode ? 'text-white' : 'text-gray-900'}">
+                            ${prevPage.name}
+                        </p>
+                    </div>
+                </a>
+            ` : '<div class="flex-1" />';
+
+            const renderNext = nextPage ? `
+                <a href="#${nextPage.page}" data-page="${nextPage.page}" class="nav-link flex-1 flex items-center justify-end gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#800000] to-[#a00000] shadow-lg shadow-[#800000]/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#800000]/30 group">
+                    <div class="text-right">
+                        <p class="text-xs font-medium uppercase tracking-wider text-white/60">
+                            Selanjutnya
+                        </p>
+                        <p class="font-bold text-base text-white">
+                            ${nextPage.name}
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center transition-all duration-300 group-hover:translate-x-1">
+                        ${getIcon('ChevronRight', 'w-6 h-6 text-white')}
+                    </div>
+                </a>
+            ` : '<div class="flex-1" />';
+
+            return `
+                <div id="page-nav-section" class="py-12 ${darkMode ? 'bg-[#0a0a0a]' : 'bg-gray-50'} scroll-animate">
+                    <div class="max-w-5xl mx-auto px-4">
+                        
+                        <div class="flex items-center justify-center gap-2 mb-6">
+                            ${pageOrder.map((page, index) => `
+                                <div class="h-1.5 rounded-full transition-all duration-300 ${
+                                    index === currentIndex 
+                                        ? 'w-8 bg-[#800000]' 
+                                        : index < currentIndex 
+                                            ? 'w-3 bg-[#800000]/50' 
+                                            : `w-3 ${darkMode ? 'bg-gray-700' : 'bg-gray-300'}`
+                                }"></div>
+                            `).join('')}
+                        </div>
+
+                        <div class="flex justify-between items-stretch gap-4">
+                            ${renderPrev}
+
+                            <a href="#Home" data-page="Home" class="nav-link w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 self-center btn-press ${
+                                darkMode 
+                                    ? 'bg-[#1a1a1a] border border-gray-800 hover:bg-[#252525]' 
+                                    : 'bg-white border border-gray-200 shadow-lg hover:shadow-xl'
+                            }">
+                                ${getIcon('Home', `w-5 h-5 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`)}
+                            </a>
+
+                            ${renderNext}
+                        </div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Home Page Components
+        const HeroSection = () => `
+            <section class="relative min-h-[90vh] md:min-h-screen overflow-hidden">
+                <div 
+                    class="absolute inset-0 bg-cover bg-center transform scale-105"
+                    style="background-image: url('https://files.catbox.moe/vg9my9.jpg')"
+                >
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#800000]/30 to-transparent"></div>
+                </div>
+
+                <div class="absolute top-20 left-10 w-32 h-32 bg-yellow-400/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-40 right-10 w-40 h-40 bg-red-500/10 rounded-full blur-3xl"></div>
+
+                <div class="relative h-full min-h-[90vh] md:min-h-screen flex flex-col items-center justify-center text-center px-4 py-16 page-transition">
+                    <div class="max-w-4xl opacity-100 translate-y-0 transition-all duration-1000">
+                        
+                        <div class="mb-6 transition-all duration-700 delay-100 opacity-100 scale-100">
+                            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-3 shadow-xl animate-fade-in-up stagger-1">
+                                <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
+                                    ${getIcon('Award', 'w-5 h-5 text-white')}
+                                </div>
+                                <div class="text-left">
+                                    <div class="flex items-center gap-2">
+                                        ${getIcon('Sparkles', 'w-3 h-3 text-yellow-400')}
+                                        <span class="text-yellow-300 text-xs font-bold uppercase tracking-wider">Sekolah Penggerak</span>
+                                    </div>
+                                    <span class="text-white/80 text-xs">Kurikulum Merdeka</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h1
+                            class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-4 leading-none tracking-tight transition-all duration-700 delay-200 animate-fade-in-up stagger-2"
+                            style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 30%, #FFD700 50%, #FFA500 70%, #FFD700 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 80px rgba(255, 215, 0, 0.4); font-family: 'Arial Black', Gadget, sans-serif"
+                        >
+                            SMP Kr
+                        </h1>
+                        <h2
+                            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-8 leading-none transition-all duration-700 delay-300 animate-fade-in-up stagger-3"
+                            style="background: linear-gradient(135deg, #FFFFFF 0%, #E0E0E0 50%, #FFFFFF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Arial Black', Gadget, sans-serif"
+                        >
+                            PELANGI KASIH
+                        </h2>
+
+                        <p class="text-white/90 text-base md:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed mb-10 px-4 transition-all duration-700 delay-400 animate-fade-in-up stagger-4">
+                            Membangun generasi unggul dalam <span class="text-yellow-300 font-semibold">iman, ilmu, dan pelayanan</span> melalui pendidikan berkualitas berbasis nilai-nilai Kristiani.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-500 animate-fade-in-up stagger-5">
+                            <a 
+                                href="#stats"
+                                class="group px-8 py-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold rounded-2xl shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105 transition-all duration-300 btn-press"
+                            >
+                                <span class="flex items-center justify-center gap-2">
+                                    Jelajahi Sekolah
+                                    ${getIcon('ChevronDown', 'w-4 h-4 group-hover:translate-y-1 transition-transform')}
+                                </span>
+                            </a>
+                            <a 
+                                href="https://wa.me/6282336820001"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-8 py-4 bg-white/10 backdrop-blur-md border-2 border-white/30 text-white font-bold rounded-2xl hover:bg-white/20 hover:border-white/50 hover:scale-105 transition-all duration-300 btn-press"
+                            >
+                                Hubungi Kami
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-10 flex flex-col items-center gap-2 transition-all duration-700 delay-700 opacity-100">
+                        <span class="text-white/50 text-xs uppercase tracking-[0.2em] font-medium">Scroll</span>
+                        <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
+                            <div class="w-1.5 h-3 bg-white/60 rounded-full animate-bounce"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t ${darkMode ? 'from-[#121212]' : 'from-gray-50'} to-transparent"></div>
+            </section>`;
+
+        const StatsSection = () => {
+            const stats = [
+                { icon: 'GraduationCap', number: '60', label: 'Siswa Maksimum', color: 'from-[#800000] to-[#a00000]' },
+                { icon: 'Users', number: '10+', label: 'Guru & Staf Profesional', color: 'from-orange-500 to-amber-500' },
+                { icon: 'Building2', number: '3', label: 'Kelas Aktif Belajar', color: 'from-emerald-500 to-green-500' },
+                { icon: 'Wifi', number: '3', label: 'Zona Wi-Fi Aktif', color: 'from-blue-500 to-indigo-500' },
+            ];
+
+            return `
+                <section id="stats" data-observe="true" class="relative py-16 md:py-24 ${darkMode ? 'bg-[#121212]' : 'bg-gray-50'}">
+                    <div class="absolute inset-0 opacity-5">
+                        <div class="absolute top-10 left-10 w-40 h-40 border-2 border-[#800000] rounded-full"></div>
+                        <div class="absolute bottom-10 right-10 w-32 h-32 border-2 border-[#800000] rounded-full"></div>
+                    </div>
+
+                    <div class="max-w-6xl mx-auto px-4 relative">
+                        <div class="text-center mb-12 md:mb-16 scroll-animate">
+                            <span class="inline-block px-4 py-1 bg-[#800000]/10 text-[#800000] text-xs font-bold uppercase tracking-wider rounded-full mb-4">
+                                Statistik Sekolah
+                            </span>
+                            <h2 class="text-3xl md:text-4xl font-black mb-3 ${darkMode ? 'text-white' : 'text-gray-900'}">
+                                Sekolah Kami dalam Angka
+                            </h2>
+                            <p class="text-base md:text-lg max-w-xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}">
+                                Komitmen kami untuk memberikan pendidikan berkualitas
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                            ${stats.map((stat, index) => `
+                                <div
+                                    class="relative group overflow-hidden rounded-3xl p-6 md:p-8 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${
+                                        darkMode ? 'bg-[#1e1e1e] shadow-xl' : 'bg-white shadow-lg'
+                                    } scroll-animate"
+                                    style="transition-delay: ${index * 100}ms"
+                                >
+                                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${stat.color}"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
+                                    <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-5 rounded-2xl bg-gradient-to-br ${stat.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                        ${getIcon(stat.icon, 'w-8 h-8 md:w-10 md:h-10 text-white')}
+                                    </div>
+                                    <div class="text-4xl md:text-5xl font-black mb-2 bg-gradient-to-r ${stat.color} bg-clip-text text-transparent">
+                                        ${stat.number}
+                                    </div>
+                                    <div class="text-sm md:text-base font-medium ${darkMode ? 'text-gray-400' : 'text-gray-600'}">
+                                        ${stat.label}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>`;
+
+        const AnnouncementSection = () => `
+            <section data-observe="true" class="py-12 md:py-16 ${darkMode ? 'bg-[#0a0a0a]' : 'bg-white'}">
+                <div class="max-w-5xl mx-auto px-4">
+                    <div class="relative overflow-hidden rounded-3xl scroll-animate ${
+                        darkMode ? 'bg-gradient-to-br from-[#1a1a1a] to-[#252525] border border-gray-800' : 'bg-gradient-to-br from-white to-gray-50 shadow-2xl'
+                    }">
+                        
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#800000]/10 to-orange-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                        <div class="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-yellow-400/10 to-red-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+                        
+                        <div class="relative p-6 md:p-10">
+                            <div class="flex items-center gap-4 mb-8">
+                                <div class="relative">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-[#800000] to-[#a00000] rounded-2xl flex items-center justify-center shadow-xl">
+                                        ${getIcon('Megaphone', 'w-7 h-7 text-white')}
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-5 h-5 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse">
+                                        ${getIcon('Bell', 'w-3 h-3 text-yellow-900')}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl md:text-3xl font-black ${darkMode ? 'text-white' : 'text-gray-900'}">
+                                        Pengumuman Penting
+                                    </h2>
+                                    <p class="text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}">
+                                        Update terbaru dari sekolah
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl p-6 mb-8 ${darkMode ? 'bg-white/5' : 'bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200/50'}">
+                                <div class="flex items-start gap-3">
+                                    ${getIcon('Sparkles', 'w-5 h-5 text-yellow-500 flex-shrink-0 mt-0.5')}
+                                    <div class="text-base md:text-lg leading-relaxed ${darkMode ? 'text-gray-300' : 'text-gray-700'}">
+                                        <p class="mb-3">
+                                            <strong class="${darkMode ? 'text-yellow-400' : 'text-yellow-600'}">Selamat datang!</strong> Kami dengan bangga menyambut calon siswa baru untuk tahun ajaran 2025/2026.
+                                        </p>
+                                        <p class="${darkMode ? 'text-gray-400' : 'text-gray-600'}">
+                                            Jelajahi website kami untuk mengenal lebih jauh tentang SMP Kristen Pelangi Kasih. Informasi pendaftaran dapat ditemukan di halaman Kontak.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <a href="#Kontak" data-page="Kontak" class="nav-link group flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:shadow-lg btn-press ${
+                                    darkMode ? 'bg-[#800000]/20 hover:bg-[#800000]/30 border border-[#800000]/30' : 'bg-red-50 hover:bg-red-100 border border-red-100'
+                                }">
+                                    <div class="w-12 h-12 rounded-xl flex items-center justify-center ${darkMode ? 'bg-[#800000]' : 'bg-[#800000]'}">
+                                        ${getIcon('Calendar', 'w-6 h-6 text-white')}
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold ${darkMode ? 'text-white' : 'text-gray-900'}">Info PPDB</p>
+                                        <p class="text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}">Pendaftaran Siswa Baru</p>
+                                    </div>
+                                    ${getIcon('ArrowRight', `w-5 h-5 group-hover:translate-x-1 transition-transform ${darkMode ? 'text-[#800000]' : 'text-[#800000]'}`)}
+                                </a>
+
+                                <a href="#Profil" data-page="Profil" class="nav-link group flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:shadow-lg btn-press ${
+                                    darkMode ? 'bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30' : 'bg-amber-50 hover:bg-amber-100 border border-amber-100'
+                                }">
+                                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                                        ${getIcon('Users', 'w-6 h-6 text-white')}
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold ${darkMode ? 'text-white' : 'text-gray-900'}">Profil Sekolah</p>
+                                        <p class="text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}">Visi, Misi & Sejarah</p>
+                                    </div>
+                                    ${getIcon('ArrowRight', 'w-5 h-5 text-amber-500 group-hover:translate-x-1 transition-transform')}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>`;
+
+        const HomeContent = () => `
+            <div class="min-h-screen">
+                ${HeroSection()}
+                ${StatsSection()}
+                ${AnnouncementSection()}
+                ${PageNavigation('Home')}
+            </div>
+        `;
+        
+        // Kelas Template
+        const KelasTemplate = (kelasNumber, waliKelas, jumlahSiswa, fokus, prestasi, pageName) => {
+            const prestasiHtml = prestasi ? `
+                <div class="flex flex-col md:flex-row gap-5 p-5 rounded-xl border-2 hover:scale-[1.01] transition-transform duration-200 ${
+                    darkMode 
+                        ? 'bg-[#5a4f00]/30 border-yellow-800' 
+                        : 'bg-yellow-50 border-[#800000]'
+                }">
+                    <img
+                        src="${prestasi.image}"
+                        alt="${prestasi.name}"
+                        data-modal-content="${prestasi.image}"
+                        class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border-4 border-[#800000] shadow-lg cursor-pointer mx-auto md:mx-0 flex-shrink-0 hover:scale-110 transition-transform duration-200 modal-trigger"
+                    />
+                    <div class="${darkMode ? 'text-gray-200' : 'text-gray-800'}">
+                        <h4 class="text-lg md:text-xl font-bold text-[#800000] mb-2">${prestasi.title}</h4>
+                        <p class="font-semibold mb-2">smppelangikasih SELAMAT!!!</p>
+                        <p class="text-sm md:text-base leading-relaxed">${prestasi.description}</p>
+                    </div>
+                </div>
+            ` : `
+                <p class="italic ${darkMode ? 'text-gray-400' : 'text-gray-500'}">
+                    (Belum ada prestasi terbaru untuk kelas ini.)
+                </p>
+            `;
+
+            let deskripsiKelas = '';
+            if (kelasNumber === 7) deskripsiKelas = 'Kelas 7 merupakan fase transisi SMP. Fokus utama kami adalah memastikan siswa beradaptasi dengan lingkungan baru dan membentuk dasar karakter yang kuat.';
+            else if (kelasNumber === 8) deskripsiKelas = 'Kelas 8 adalah fase eksplorasi dan pembentukan kepemimpinan. Siswa didorong untuk mengambil peran aktif di sekolah.';
+            else if (kelasNumber === 9) deskripsiKelas = 'Kelas 9 adalah tahun penentuan dan persiapan menuju jenjang pendidikan berikutnya. Fokus beralih pada pencapaian dan kesiapan karir/studi.';
+
+            return `
+                <div class="min-h-screen py-10 px-4 page-transition">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="rounded-xl shadow-lg p-6 md:p-10 transition-colors duration-300 ${
+                            darkMode ? 'bg-[#1e1e1e]' : 'bg-white'
+                        }">
+                            <h2 class="text-2xl md:text-3xl font-bold text-[#800000] border-b-4 border-[#800000] pb-3 mb-6">
+                                Profil & Prestasi Kelas ${kelasNumber}
+                            </h2>
+
+                            <div class="mb-8">
+                                <h3 class="text-xl font-semibold text-[#6D4C41] mb-4">Informasi Kelas</h3>
+                                <p class="mb-4 text-sm md:text-base ${darkMode ? 'text-gray-300' : 'text-gray-700'}">
+                                    ${deskripsiKelas}
+                                </p>
+                                <ul class="space-y-2 text-sm md:text-base ${darkMode ? 'text-gray-300' : 'text-gray-700'}">
+                                    <li><strong class="text-[#800000]">Wali Kelas:</strong> ${waliKelas}</li>
+                                    <li><strong class="text-[#800000]">Jumlah Siswa:</strong> ${jumlahSiswa} siswa</li>
+                                    <li><strong class="text-[#800000]">Fokus Pengembangan:</strong> ${fokus}</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="text-xl font-semibold text-[#6D4C41] mb-4 flex items-center gap-2">
+                                    ${getIcon('Award', 'w-5 h-5')}
+                                    Prestasi Terbaru Kelas ${kelasNumber}
+                                </h3>
+                                ${prestasiHtml}
+                            </div>
+                        </div>
+                    </div>
+
+                    ${PageNavigation(pageName)}
+                </div>
+            `;
+        };
+        
+        // Generic Content Pages (Mocked)
+        const GenericContent = (pageKey) => {
+            const pageInfo = PAGE_MAP[pageKey];
+            return `
+                <div class="min-h-screen py-10 px-4 page-transition">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="rounded-xl shadow-lg p-6 md:p-10 ${darkMode ? 'bg-[#1e1e1e]' : 'bg-white'}">
+                            <h2 class="text-3xl md:text-4xl font-bold text-[#800000] border-b-4 border-[#800000] pb-3 mb-6">
+                                ${pageInfo ? pageInfo.name : 'Halaman Tidak Ditemukan'}
+                            </h2>
+                            <p class="${darkMode ? 'text-gray-300' : 'text-gray-700'}">
+                                Ini adalah konten placeholder untuk halaman **${pageInfo ? pageInfo.name : 'Tidak Ditemukan'}**. 
+                                Harap integrasikan konten spesifik untuk halaman ini di sini.
+                            </p>
+                            ${pageKey === 'Kontak' ? `
+                                <div class="mt-8 space-y-4">
+                                    <p class="text-lg font-semibold text-[#6D4C41]">Informasi Pendaftaran (PPDB)</p>
+                                    <p>${getIcon('Phone', 'w-4 h-4 inline-block mr-2 text-[#800000]')}+62 823-3682-0001 (Kepala Sekolah/PPDB)</p>
+                                    <p>${getIcon('Mail', 'w-4 h-4 inline-block mr-2 text-[#800000]')}smppelangikasih@gmail.com</p>
+                                    <p>${getIcon('MapPin', 'w-4 h-4 inline-block mr-2 text-[#800000]')}Jl. Kelud No. 64, Pasirian</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    ${PageNavigation(pageKey)}
+                </div>
+            `;
+        };
+
+        // Main Layout Component
+        const Layout = (currentPageName) => `
+            <div id="layout-container" class="min-h-screen transition-colors duration-300 ${
+                darkMode ? 'bg-[#0a0a0a] text-gray-100' : 'bg-gray-50 text-gray-900'
+            }">
+                ${Navbar(currentPageName)}
+                
+                ${ChatBot()}
+                
+                <main id="main-content">
+                    ${renderPageContent(currentPageName)}
+                </main>
+                
+                ${Footer()}
+                
+                ${ImageModal()}
+            </div>
+        `;
+
+        // Page Content Router
+        const renderPageContent = (pageKey) => {
+            if (pageKey === 'Home') return HomeContent();
+            if (pageKey === 'Kelas7') return KelasTemplate(7, 'Ibu Desi', 18, 'Adaptasi & Pembentukan Karakter', {
+                name: 'Juara 1 Lomba Kebersihan Kelas',
+                title: 'Juara Kelas Terbersih',
+                description: 'Kelas 7 berhasil memenangkan kompetisi kebersihan antar kelas bulan ini!',
+                image: 'https://files.catbox.moe/k3c27i.jpg'
+            }, 'Kelas7');
+            if (pageKey === 'Kelas8') return KelasTemplate(8, 'Bapak Budi', 20, 'Eksplorasi Minat & Kepemimpinan', {
+                name: 'Pemenang Lomba Cerdas Cermat',
+                title: 'Juara 1 Cerdas Cermat Sains',
+                description: 'Tim Kelas 8 meraih Juara 1 dalam Lomba Cerdas Cermat Sains tingkat Kabupaten. Kerja keras terbayarkan!',
+                image: 'https://files.catbox.moe/k3c27i.jpg'
+            }, 'Kelas8');
+            if (pageKey === 'Kelas9') return KelasTemplate(9, 'Ibu Citra', 22, 'Pencapaian Akademik & Persiapan Studi Lanjut', null, 'Kelas9');
+            
+            // Other pages use generic content
+            if (PAGE_MAP[pageKey]) return GenericContent(pageKey);
+            
+            // 404/Default
+            return GenericContent('Home');
+        };
+
+        // --- 3. Event Listeners & Observers ---
+
+        const toggleDarkMode = () => {
+            darkMode = !darkMode;
+            localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+            updateDOM();
+        };
+
+        const toggleMobileMenu = () => {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            updateDOM();
+        };
+
+        const toggleChatBot = () => {
+            isChatBotOpen = !isChatBotOpen;
+            updateDOM();
+        };
+
+        const closeModal = () => {
+            isModalOpen = false;
+            updateDOM();
+        };
+
+        const openModal = (content, type = 'image', aspectRatio = 'vertical') => {
+            modalContent = content;
+            modalType = type;
+            modalAspectRatio = aspectRatio;
+            isModalOpen = true;
+            updateDOM();
+        };
+
+        const handleChatSend = () => {
+            const inputElement = document.getElementById('chatbot-input');
+            const userMessage = inputElement.value.trim();
+            if (!userMessage || isChatLoading) return;
+
+            // 1. Update state/DOM with user message
+            chatbotMessages = [...chatbotMessages, { role: 'user', content: userMessage }];
+            isChatLoading = true;
+            inputElement.value = '';
+            updateDOM(); // Re-render to show user message and loading state
+            
+            // Scroll to bottom
+            document.getElementById('chatbot-messages').scrollTop = document.getElementById('chatbot-messages').scrollHeight;
+
+            // 2. Mock API call
+            setTimeout(() => {
+                const botResponse = getChatResponse(userMessage);
+                chatbotMessages = [...chatbotMessages, { role: 'assistant', content: botResponse }];
+                isChatLoading = false;
+                updateDOM(); // Re-render to show bot response
+                
+                // Final scroll to bottom
+                document.getElementById('chatbot-messages').scrollTop = document.getElementById('chatbot-messages').scrollHeight;
+            }, 1000);
+        };
+
+        const handleHashChange = () => {
+            const newPage = window.location.hash.substring(1) || 'Home';
+            if (newPage !== currentPage) {
+                currentPage = newPage;
+                isMobileMenuOpen = false; // Close menu on page change
+                updateDOM();
+                window.scrollTo(0, 0); // Scroll to top of new page
+            }
+        };
+
+        const handleScroll = () => {
+            const newScrolled = window.scrollY > 20;
+            if (newScrolled !== isScrolled) {
+                isScrolled = newScrolled;
+                const navbar = document.getElementById('navbar');
+                if (navbar) {
+                    navbar.className = Navbar(currentPage).match(/class="([^"]*)"/)[1];
+                }
+            }
+        };
+
+        const setupEventListeners = () => {
+            // Cleanup existing listeners before re-attaching
+            window.removeEventListener('hashchange', handleHashChange);
+            window.removeEventListener('scroll', handleScroll);
+            document.removeEventListener('click', handleGlobalClick);
+
+            window.addEventListener('hashchange', handleHashChange);
+            window.addEventListener('scroll', handleScroll);
+            document.addEventListener('click', handleGlobalClick);
+            
+            // Dark Mode Toggle
+            const toggleBtn = document.getElementById('toggle-dark-mode');
+            if (toggleBtn) toggleBtn.onclick = toggleDarkMode;
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+            if (mobileMenuBtn) mobileMenuBtn.onclick = toggleMobileMenu;
+
+            // Chatbot Toggle
+            const chatbotToggleBtn = document.getElementById('chatbot-toggle');
+            if (chatbotToggleBtn) chatbotToggleBtn.onclick = toggleChatBot;
+
+            // Chatbot Send
+            const chatSendBtn = document.getElementById('chatbot-send');
+            if (chatSendBtn) chatSendBtn.onclick = handleChatSend;
+            
+            // Chatbot Input Enter Key
+            const chatInput = document.getElementById('chatbot-input');
+            if (chatInput) chatInput.onkeypress = (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleChatSend();
+                }
+            };
+
+            // Image Modal Close
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalOverlay = document.getElementById('image-modal-overlay');
+            if (modalCloseBtn) modalCloseBtn.onclick = closeModal;
+            if (modalOverlay) modalOverlay.onclick = (e) => {
+                if (e.target.id === 'image-modal-overlay') closeModal();
+            };
+
+            // Modal Trigger for Prestasi
+            document.querySelectorAll('.modal-trigger').forEach(el => {
+                el.onclick = (e) => {
+                    e.stopPropagation();
+                    const content = e.target.getAttribute('data-modal-content');
+                    openModal(content);
+                };
+            });
+        };
+        
+        // Global Click Handler for Navigation and Dropdown
+        const handleGlobalClick = (e) => {
+            // 1. Navigation Links
+            let target = e.target.closest('.nav-link') || e.target.closest('.mobile-nav-link');
+            if (target) {
+                const pageKey = target.getAttribute('data-page');
+                if (pageKey) {
+                    navigateTo(pageKey);
+                }
+            }
+
+            // 2. Dropdown Menu
+            const dropdownTrigger = document.getElementById('dropdown-trigger');
+            const dropdownContent = document.getElementById('dropdown-content');
+
+            if (dropdownTrigger && dropdownContent) {
+                if (dropdownTrigger.contains(e.target)) {
+                    dropdownContent.classList.toggle('hidden');
+                } else if (!dropdownContent.contains(e.target)) {
+                    dropdownContent.classList.add('hidden');
+                }
+            }
+        };
+
+        // Intersection Observer for scroll-animate class
+        const initializeObservers = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // observer.unobserve(entry.target); // Uncomment to run only once
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            document.querySelectorAll('.scroll-animate').forEach(el => {
+                observer.observe(el);
+            });
+        };
+
+
+        // --- 4. Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            handleHashChange(); // Initial page load
+        });
+
+    </script>
+</body>
+</html>
